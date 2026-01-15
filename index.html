@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="hi">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Mahadev DJ Group Jaipur</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+
+            margin: 0;
+            font-family: arial;
+            background-color: #0b0b0b;
+            color: white;
+            text-align: center;
+        }
+
+        .marquee-top,
+        .marquee-bottom {
+            background: red;
+            color: white;
+            font-size: 22px;
+            font-weight: bold;
+            overflow: hidden;
+            white-space: nowrap;
+            padding: 8px 0;
+        }
+
+        .marquee-top span {
+            display: inline-block;
+            padding-left: 100%;
+            animation: lefttoright 15s linear infinite;
+        }
+
+        .marquee-bottom span {
+            display: inline-block;
+            padding-left: 100%;
+            animation: righttoleft 15s linear infinite;
+        }
+
+        @keyframes lefttoright {
+            0% {
+                transform: translateX(-100%)
+            }
+
+            100% {
+                transform: translateX(100%)
+            }
+        }
+
+        @keyframes righttoleft {
+            0% {
+                transform: translateX(100%)
+            }
+
+            100% {
+                transform: translateX(-100%)
+            }
+        }
+
+        h1 {
+            color: gold;
+            margin: 20px 0
+        }
+
+        .section {
+            background: #1c1c1c;
+            margin: 20px auto;
+            padding: 20px;
+            width: 90%;
+            border-radius: 10px;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+        }
+
+        .gallery img,
+        video {
+            width: 100%;
+            border: 2px solid gold;
+            border-radius: 8px;
+        }
+
+        input,
+        button {
+            margin: 5px;
+            padding: 6px 12px;
+        }
+
+        #chatBox {
+            height: 150px;
+            overflow: auto;
+            border: 1px solid gray;
+            padding: 5px;
+            text-align: left;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- TOP MOVING TEXT -->
+    <div class="marquee-top"><span>Mahadev DJ Group – Jaipur City
+            -9269898681.-8384968045.-7742822723.-9461269190.</span></div>
+
+    <h1>🎧 MAHADEV DJ Group Jaipur</h1>
+
+
+    <!-- Owners -->
+    <div class="section">
+        <h2>DJ Owners</h2>
+        <p>Prakash Kumawat – 📞9269898681 </p>
+        <p>Vinod Kumawat – 📞 8384968045</p>
+        <p>Pankaj Kumawat – 📞 7742822723</p>
+    </div>
+    <!-- Upload Section -->
+    <div class="section">
+        <h2>Upload Photo / Video</h2>
+        <input type="file" id="fileInput" accept="image/,video/">
+        <br>
+        <button onclick="upload()">Upload</button>
+    </div>
+
+
+    <!-- Gallery -->
+    <div class="section">
+        <h2>Gallery</h2>
+        <div class="gallery" id="gallery">
+            <!-- 10 DJ Photos -->
+            <img src="logo.jpg" alt="DJ Photo 1">
+            <img src="djk1.jpg" alt="DJ Photo 2">
+            <img src="djk2.jpg" alt="DJ Photo 3">
+            <img src="djk3.jpg" alt="DJ Photo 4">
+            <img src="djk4.jpg" alt="DJ Photo 5">
+            <img src="djk5.jpg" alt="DJ Photo 6">
+            <img src="djk6.jpg" alt="DJ Photo 7">
+            <img src="djk.jpg" alt="DJ Photo 8">
+            <img src="djk3.jpg" alt="DJ Photo 9">
+            <img src="djk5.jpg" alt="DJ Photo 10">
+
+            <!-- 10 DJ Videos -->
+            <video controls src="dj mhadev 1.mp4"></video>
+            <video controls src="dj mhadev 2.mp4"></video>
+            <video controls src="dj mhadev 3.mp4"></video>
+            <video controls src="dj mhadev 4.mp4"></video>
+            <video controls src="dj mhadev 5.mp4"></video>
+            <video controls src="dj mhadev 2.mp4"></video>
+            <video controls src="dj mhadev 1.mp4"></video>
+            <video controls src="dj mhadev 4.mp4"></video>
+            <video controls src="dj mhadev 3.mp4"></video>
+            <video controls src="dj mhadev 5.mp4"></video>
+        </div>
+    </div>
+
+    <!-- Chat -->
+    <div class="section">
+        <h2>Local Chat (Browser only)</h2>
+        <div id="chatBox"></div>
+        <input type="text" id="chatMsg" placeholder="Message">
+        <button onclick="sendMsg()">Send</button>
+    </div>
+
+    <!-- Footer -->
+    <div class="marquee-bottom"><span>Web Developer Vishu Jaipur – 9461269190</span></div>
+
+    <script>
+        // Gallery Upload & Delete
+        let gallery = document.getElementById("gallery");
+        function upload() {
+            let file = document.getElementById("fileInput").files[0];
+            if (!file) return alert("File select karo");
+            let url = URL.createObjectURL(file);
+            let div = document.createElement("div");
+            if (file.type.startsWith("image")) {
+                div.innerHTML = <img src="${url}"><br><button onclick="this.parentElement.remove()">Delete</button>;
+    }else{
+                        div.innerHTML =<video controls src="${url}"></video><br><button onclick="this.parentElement.remove()">Delete</button>;
+    }
+    gallery.appendChild(div);
+}
+
+// Local Chat (browser only)
+function sendMsg(){
+    let msg=document.getElementById("chatMsg").value;
+    if(msg==="") return;
+    let box=document.getElementById("chatBox");
+    box.innerHTML+=<div>👤 ${msg}</div>;
+    document.getElementById("chatMsg").value="";
+    box.scrollTop = box.scrollHeight;
+}
+    </script>
+
+</body>
+
+</html>
